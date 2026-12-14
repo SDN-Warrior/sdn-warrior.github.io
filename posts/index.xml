@@ -18971,21 +18971,21 @@ Almost immediately, I noticed unexpected performance issues. Nested VMs were exp
 <p>To quantify the performance issues, I turned to iPerf3, a reliable tool for measuring network throughput that is conveniently included in ESXi 8. Using iPerf3, I conducted a series of tests to better understand the extent of the performance degradation.</p>
 <h3 id="performance-measurement-1-both-physical-nics-active-nested-hosts-on-the-same-physical-host">Performance Measurement 1: Both Physical NICs Active, Nested Hosts on the Same Physical Host</h3>
 <p>For the first test, I configured both pNICs (10 Gb/s) as active in an Active/Active load balancing setup and placed both nested ESXi hosts on the same physical host. Additionally, Promiscuous Mode was enabled on the port group to ensure traffic could flow properly between the nested hosts.</p>
-<p><img src="test1.png" alt="Test 1"></p>
+<p><img src="/posts/mac-learning/test1.png" alt="Test 1"></p>
 <h3 id="results">Results</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-plaintext" data-lang="plaintext"><span class="line"><span class="cl">[ ID] Interval           Transfer     Bitrate         Retr
 </span></span><span class="line"><span class="cl">[  5]   0.00-10.00  sec  1.35 GBytes  1.16 Gbits/sec    0            sender  
 </span></span><span class="line"><span class="cl">[  5]   0.00-10.00  sec  1.35 GBytes  1.16 Gbits/sec                 receiver 
 </span></span></code></pre></div><h3 id="performance-measurement-2-single-nic-active-nested-hosts-on-the-same-physical-host">Performance Measurement 2: Single NIC Active, Nested Hosts on the Same Physical Host</h3>
 <p>For the second test, I modified the setup to use only one physical NIC (pNIC) while keeping both nested ESXi hosts on the same physical host. Promiscuous Mode was still enabled on the port group to ensure traffic routing between the nested hosts. By disabling the second uplink, the traffic path was simplified, reducing potential conflicts.</p>
-<p><img src="test2.png" alt="Test 2"></p>
+<p><img src="/posts/mac-learning/test2.png" alt="Test 2"></p>
 <h3 id="results-1">Results</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-plaintext" data-lang="plaintext"><span class="line"><span class="cl">[ ID] Interval           Transfer     Bitrate         Retr
 </span></span><span class="line"><span class="cl">[  5]   0.00-10.00  sec  11.4 GBytes  9.82 Gbits/sec    0            sender
 </span></span><span class="line"><span class="cl">[  5]   0.00-10.01  sec  11.4 GBytes  9.80 Gbits/sec                 receiver
 </span></span></code></pre></div><h3 id="performance-measurement-3-mac-learning-and-forged-transmits-dual-uplinks-nested-hosts-on-the-same-physical-host">Performance Measurement 3: MAC Learning and Forged Transmits, Dual Uplinks, Nested Hosts on the Same Physical Host</h3>
 <p>For the third test, I switched to using MAC Learning and Forged Transmits, while keeping both physical NICs (pNICs) active in the Active/Active load balancing configuration. Both nested ESXi hosts were still located on the same physical host. This configuration was designed to optimize traffic handling without relying on Promiscuous Mode</p>
-<p><img src="test3.png" alt="Test 3"></p>
+<p><img src="/posts/mac-learning/test3.png" alt="Test 3"></p>
 <h3 id="results-2">Results</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-plaintext" data-lang="plaintext"><span class="line"><span class="cl">[ ID] Interval           Transfer     Bitrate         Retr  
 </span></span><span class="line"><span class="cl">[  5]   0.00-10.00  sec  24.2 GBytes  20.8 Gbits/sec    0            sender  
@@ -18993,7 +18993,7 @@ Almost immediately, I noticed unexpected performance issues. Nested VMs were exp
 </span></span></code></pre></div><h3 id="performance-measurement-4-mac-learning-and-forged-transmits-single-uplink-nested-hosts-on-the-same-physical-host">Performance Measurement 4: MAC Learning and Forged Transmits, Single Uplink, Nested Hosts on the Same Physical Host</h3>
 <p>For the fourth test, I used a single uplink (pNIC) with both nested ESXi hosts on the same ESXi server. MAC Learning and Forged Transmits were enabled to optimize traffic handling.
 The throughput was 20.7 Gbits/sec, almost identical to Test 3. This confirms that, since the traffic did not need to traverse the physical network infrastructure, the single uplink configuration with MAC Learning and Forged Transmits performed just as efficiently, without the overhead of Promiscuous Mode.</p>
-<p><img src="test4.png" alt="Test 4"></p>
+<p><img src="/posts/mac-learning/test4.png" alt="Test 4"></p>
 <h3 id="results-3">Results</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-plaintext" data-lang="plaintext"><span class="line"><span class="cl">[ ID] Interval           Transfer     Bitrate         Retr  
 </span></span><span class="line"><span class="cl">[  5]   0.00-10.00  sec  24.2 GBytes  20.8 Gbits/sec    0            sender  
@@ -19156,7 +19156,7 @@ This tier provides fast, reliable storage for workloads that demand consistent p
 <p>My Unraid server is built on a Intel NUC Extreme 11th Gen i7 with 64GB of RAM, offering a powerful and compact platform for my homelab. The storage setup includes 2x 1TB consumer-grade NVMe drives for fast cache and 4TB enterprise-grade NVMe for ultra-reliable, high-performance storage.</p>
 <p>The Unraid Array has a total capacity of 42TB, with 33.4TB usable for data storage. This provides ample space for both my active projects and long-term storage needs.</p>
 <p>On the software side, I host 29 Docker container services and 4 virtual machines, including critical services such as my Active Directory (AD), Certificate Authority (CA), and a Veeam Proxy for file backups. This setup allows for a highly efficient and flexible environment that supports a wide range of use cases while maintaining reliable performance.</p>
-<p><img src="unraid2.jpg" alt="Gui"></p>
+<p><img src="/posts/unraid-storage/unraid2.jpg" alt="Gui"></p>
 <h2 id="performance">Performance</h2>
 <p>The performance of my Unraid setup was measured using CrystalDiskMark with a 16GB test file (on a Windows 11 VM) to evaluate both sequential and random read and write speeds, as well as IOPS (Input/Output Operations Per Second) of my iSCSI Storage (Tier 3). The results highlight the impressive capabilities of the system:</p>
 <p>Read Performance:</p>
@@ -19201,8 +19201,8 @@ Random Read 4K (Q1T1): 0.021 GB/s – Here, only one small request is being hand
 <li>1x Intel X710 2x 10 Gb/s</li>
 <li>1x Good USB Stick (32GB)</li>
 </ul>
-<p><img src="das.jpg" alt="DAS Disk Array">
-<img src="unraid.jpg" alt="Unraid"></p>
+<p><img src="/posts/unraid-storage/das.jpg" alt="DAS Disk Array">
+<img src="/posts/unraid-storage/unraid.jpg" alt="Unraid"></p>
 <h3 id="fun-fact-my-unraid-server-has-underglow-lighting">Fun fact: My Unraid server has underglow lighting!</h3>
 ]]></content:encoded>
 		</item>
@@ -19409,12 +19409,12 @@ I&rsquo;m already planning a further expansion stage though.\</p>
 <p>The Fortinet NSX integration works via a so-called external connector. For this purpose, the Fortigate contacts the NSX Manager at regular intervals and updates the previously imported groups.
 This allows us to use dynamic groups that were previously created in NSX using tags, for example.</p>
 <p>First we need to configure our connector. To do this, go to the Fortigate at <em><strong>Security Fabric / External Connectors</strong></em> and click on <em><strong>Create New</strong></em>.</p>
-<p><img src="01.webp" alt="Fortigate Dialog"></p>
+<p><img src="/posts/nsx-integration-fortigate/01.webp" alt="Fortigate Dialog"></p>
 <p>Here we need to enter our NSX Manager, if we have an NSX Manager Cluster then of course the Cluster VIP or FQDN is needed.
 We can define an update interval, this determines how long it takes to update the groups on the Fortigate.
 In my lab I chose 30 seconds, depending on the environment lower or higher values may make sense. In a productive environment, the certificate should always be verified.
 In my homelab environment I deliberately turned this off.</p>
-<p><img src="02_External-Connector.webp" alt="External Connector"></p>
+<p><img src="/posts/nsx-integration-fortigate/02_External-Connector.webp" alt="External Connector"></p>
 <h2 id="importing-the-dynamic-nsx-groups">Importing the dynamic NSX groups</h2>
 <p>The groups need to be imported via the Fortigate CLI. This is relatively easy to do for all groups and specifically for individual groups.
 Groups imported this way will be automatically updated in the future. If new groups are configured in NSX, they must be imported via the CLI if they play a role in the rules.</p>
@@ -19434,11 +19434,11 @@ Groups imported this way will be automatically updated in the future. If new gro
 </aside>
 <p>If you want to import all NSX groups, you need to omit the group name in the CLI call. In the screenshot you can see me importing the <em><strong>dFG_AlpineLinux</strong></em> NSX group.
 This uses an NSX tag to combine all VMs of type Alpine Linux into one security group.</p>
-<p><img src="03_Group-Import.png" alt="Group-Import"></p>
+<p><img src="/posts/nsx-integration-fortigate/03_Group-Import.png" alt="Group-Import"></p>
 <p>In the Fortigate, you can now find the group under <em><strong>Policy &amp; Objects / Addresses</strong></em> and use it like any other group in firewall policies. The NSX groups can be used not only for firewall rules, but also for policy-based routing via the SD-WAN feature.</p>
-<p><img src="04_FW-Groups.webp" alt="Firewall Groups"></p>
+<p><img src="/posts/nsx-integration-fortigate/04_FW-Groups.webp" alt="Firewall Groups"></p>
 <p>In my example, I am prohibiting the Alpine Linux VMs from accessing the Internet. The current realised group assignment can be checked at any time via <em><strong>Policy &amp; Objects&gt; / Addresses</strong></em> and a double click on the group.</p>
-<p><img src="05_matched-adress.webp" alt="Matched Adrewss"></p>
+<p><img src="/posts/nsx-integration-fortigate/05_matched-adress.webp" alt="Matched Adrewss"></p>
 <h2 id="delete-groups">Delete groups</h2>
 <p>Groups need to be deleted manually. The easiest way to do this is via the Fortigate CLI. To do this, execute the following CLI command:</p>
 
@@ -19458,16 +19458,16 @@ This uses an NSX tag to combine all VMs of type Alpine Linux into one security g
 <p>If you want to delete all groups, you can simply leave the filter empty. If a group is used in a firewall policy, it cannot be deleted and you will receive a message that the group is in use.</p>
 <h2 id="testing-the-solution">Testing the solution</h2>
 <p>To do this, I log on to the Alpine2 VM and check the current IP. The VM has currently been assigned 172.31.2.10. We can also find this on the Fortigate in our dFG_AlpineLinux group. I am trying to send an ICMP to the Internet, which is blocked by the Fortigate firewall as expected.</p>
-<p><img src="06_test-1.webp" alt="First Test"></p>
+<p><img src="/posts/nsx-integration-fortigate/06_test-1.webp" alt="First Test"></p>
 <p>Next, I remove the Alpine Linux tag in the NSX, which ensures that the VM is no longer realised in the dFG_Alpine Linux group on the Fortigate after 30 seconds at the latest.</p>
-<p><img src="07_test-2.webp" alt="Second Test"></p>
+<p><img src="/posts/nsx-integration-fortigate/07_test-2.webp" alt="Second Test"></p>
 <p>Finally, I repeated my ping test. As expected, Internet access is now without any problems.</p>
-<p><img src="08_icmp.png" alt="Test Number three"></p>
+<p><img src="/posts/nsx-integration-fortigate/08_icmp.png" alt="Test Number three"></p>
 <h2 id="remarks">Remarks</h2>
 <p>If the connection to NSX Manager is interrupted, group membership remains at the last synchronised state. This means that in highly dynamic environments, too much or too little traffic may be allowed or blocked. For this reason, the SDN connection should always be monitored. All group changes are saved in the Log SDN Connector Log of the Fortigate.</p>
 <h2 id="use-cases">Use cases</h2>
 <p>One conceivable scenario would be to enable a dynamic firewall for VMs that are allowed to access the Internet. This can be done in NSX using a tag and a group. Every VM that does not have a tag and is therefore not in the group will be blocked at the Fortigate perimeter firewall.</p>
-<p><img src="09_firewall_rule.webp" alt="Firewall Rules"></p>
+<p><img src="/posts/nsx-integration-fortigate/09_firewall_rule.webp" alt="Firewall Rules"></p>
 <p>The firewall rule allows everything that does not go into RFC1918 networks (private IP range). Of course, this is only a simple example and more complex setups are possible.</p>
 <h2 id="additional-information">Additional information</h2>
 <p>
